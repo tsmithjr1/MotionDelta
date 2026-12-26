@@ -1,6 +1,7 @@
-package com.motiondelta;
+package com.motiondelta.MotionDelta;
 
 import javafx.application.Application;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.layout.BorderPane;
@@ -9,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 
 // Initializes the JavaFX user interface for MotionDelta
 public class TestFX extends Application {
@@ -29,24 +31,59 @@ public class TestFX extends Application {
 		
 		// Creates the display area for the live camera feed
 		ImageView cameraArea = new ImageView();
-				
+		
+		// Sets the camera display width to 640 pixels
+		cameraArea.setFitWidth(640);
+		
+		// Sets the camera display height to 360 pixels
+		cameraArea.setFitHeight(360);
+		
+		// Preserves the camera feed's original aspect ratio
+		cameraArea.setPreserveRatio(true);
+		
+		// Creates a container for the live camera feed display
+		StackPane cameraDisplay = new StackPane();
+		
+		// Sets the preferred width of the camera display to 640 pixels
+		cameraDisplay.setPrefWidth(640);
+		
+		// Sets the preferred height of the camera display to 360 pixels
+		cameraDisplay.setPrefHeight(360);
+		
+		// Adds the camera feed ImageView to the display container
+		cameraDisplay.getChildren().add(cameraArea);
+		
+		
 		// Creates a label that identifies the camera feed display area
 		Label cameraFeedLabel = new Label();
-	
+		cameraFeedLabel.setText("Live Camera Feed");
+		
+		// Creates a label that displays the current camera status
+		Label cameraStatusLabel = new Label();
+		cameraStatusLabel.setText("Camera Status: Stopped");
+		
 		// Creates a container that groups the camera feed label and display area
 		VBox cameraContainer = new VBox();
 		
-		// Adds the camera feed label and display area to the camera container
-		cameraContainer.getChildren().addAll(cameraFeedLabel, cameraArea);
+		// Adds the camera feed label, display area, and status label to the camera container
+		cameraContainer.getChildren().addAll(cameraFeedLabel, cameraDisplay, cameraStatusLabel);
 		
 		// Creates the button used to start camera capture
 		Button startButton = new Button();
+		startButton.setText("Start");
 		
 		// Creates the button used to stop camera capture
 		Button stopButton = new Button();
+		stopButton.setText("Stop");
 		
 		// Creates a container that groups the start and stop buttons
 		HBox buttonContainer = new HBox();
+		
+		// Centers the start and stop buttons
+		buttonContainer.setAlignment(Pos.CENTER);
+		
+		// Adds spacing between the start and stop buttons
+		buttonContainer.setSpacing(15);
 		
 		// Adds the start and stop buttons to the button container
 		buttonContainer.getChildren().addAll(startButton, stopButton);
@@ -65,10 +102,6 @@ public class TestFX extends Application {
 		window.show();
 	
 		
-		
-		
-		
-	
 		
 		
 	}
