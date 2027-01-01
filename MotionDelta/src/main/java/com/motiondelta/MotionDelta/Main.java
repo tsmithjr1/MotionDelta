@@ -1,4 +1,4 @@
-package com.motiondelta;
+package com.motiondelta.MotionDelta;
 
 public class Main {
 

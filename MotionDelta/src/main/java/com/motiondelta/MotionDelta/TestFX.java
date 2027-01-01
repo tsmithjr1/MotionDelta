@@ -11,6 +11,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.geometry.Insets;
 
 // Initializes the JavaFX user interface for MotionDelta
 public class TestFX extends Application {
@@ -50,6 +51,9 @@ public class TestFX extends Application {
 		// Sets the preferred height of the camera display to 360 pixels
 		cameraDisplay.setPrefHeight(360);
 		
+		// Sets a dark grey background for the camera display
+		cameraDisplay.setStyle("-fx-background-color : #2B2B2B;");
+		
 		// Adds the camera feed ImageView to the display container
 		cameraDisplay.getChildren().add(cameraArea);
 		
@@ -64,6 +68,15 @@ public class TestFX extends Application {
 		
 		// Creates a container that groups the camera feed label and display area
 		VBox cameraContainer = new VBox();
+		
+		// Centers the camera feed components horizontally at the top
+		cameraContainer.setAlignment(Pos.TOP_CENTER);
+	
+		// Adds 15 pixels of spacing between the camera feed components
+		cameraContainer.setSpacing(15);
+		
+		// Adds 20 pixels of padding around the camera container contents
+		cameraContainer.setPadding(new Insets(20));
 		
 		// Adds the camera feed label, display area, and status label to the camera container
 		cameraContainer.getChildren().addAll(cameraFeedLabel, cameraDisplay, cameraStatusLabel);
@@ -84,6 +97,9 @@ public class TestFX extends Application {
 		
 		// Adds spacing between the start and stop buttons
 		buttonContainer.setSpacing(15);
+		
+		// Adds 20 pixels of padding around the button container contents
+		buttonContainer.setPadding(new Insets(20));
 		
 		// Adds the start and stop buttons to the button container
 		buttonContainer.getChildren().addAll(startButton, stopButton);
